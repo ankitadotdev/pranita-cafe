@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0b0a0c;
+  --bg-surface: #141115;
+  --bg-elevated: #1c161d;
+  --burgundy: #6b0f24;
+  --burgundy-bright: #8c1834;
+  --burgundy-soft: rgba(107, 15, 36, 0.28);
+  --champagne: #d4b483;
+  --ivory: #f5efe6;
+  --muted: #a89ba0;
+}
+
+@theme inline {
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--ivory);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-bright: var(--burgundy-bright);
+  --color-champagne: var(--champagne);
+  --color-ivory: var(--ivory);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #33141c;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b0f24;
+}
+
+/* Native <dialog> modal best practices */
+dialog.reservation-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--ivory);
+}
+
+dialog.reservation-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 5, 7, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.reservation-dialog {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
+  }
+
+  dialog.reservation-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.reservation-dialog[open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+  }
+}
+
+/* Subtle luxury text selection */
+::selection {
+  background-color: #6b0f24;
+  color: #f5efe6;
+}
